@@ -28,6 +28,10 @@ kubectl apply -f service.yaml
 kubectl get pods,svc
 ```
 
+## CI
+
+GitHub Actions runs the `CI` workflow (`.github/workflows/ci.yml`) on every push and pull request to `main`. It checks out the repository, sets up Docker Buildx, and builds the image as `multibuild-application:latest` to verify the `Dockerfile` builds cleanly. The workflow is build-only — it does not push or publish the image to a registry.
+
 ## Skills demonstrated
 
 Docker image builds · Kubernetes Pod/Service manifests · container startup scripting · Python & Node.js runtime packaging
